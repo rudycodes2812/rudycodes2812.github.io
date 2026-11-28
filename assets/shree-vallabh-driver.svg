@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Shree Vallabh Tiffin Driver</title>
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F3DB8C"/>
+      <stop offset="0.4" stop-color="#D9A441"/>
+      <stop offset="0.75" stop-color="#A9791F"/>
+      <stop offset="1" stop-color="#E7C66E"/>
+    </linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F6F4EF"/>
+      <stop offset="0.5" stop-color="#CFCBC3"/>
+      <stop offset="1" stop-color="#8F8A83"/>
+    </linearGradient>
+    <linearGradient id="red" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#D63B2F"/>
+      <stop offset="1" stop-color="#8E1A14"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#CFE8F7"/>
+      <stop offset="1" stop-color="#6FA3C8"/>
+    </linearGradient>
+    <radialGradient id="floor" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#1E1A17" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#1E1A17" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- seal (same family as the customer logo) -->
+  <circle cx="256" cy="256" r="252" fill="#FBF5E8"/>
+  <circle cx="256" cy="256" r="246" fill="none" stroke="#B5261E" stroke-width="6"/>
+  <circle cx="256" cy="256" r="233" fill="none" stroke="#D9A441" stroke-width="1.6" stroke-opacity="0.75"/>
+
+  <!-- map pin above the van: the route -->
+  <g>
+    <path d="M256 82 C226 82 204 104 204 133 C204 168 256 214 256 214 C256 214 308 168 308 133 C308 104 286 82 256 82 Z" fill="url(#red)"/>
+    <circle cx="256" cy="132" r="22" fill="#FBF5E8"/>
+    <circle cx="256" cy="132" r="8" fill="#B5261E"/>
+  </g>
+
+  <!-- delivery van -->
+  <ellipse cx="256" cy="398" rx="150" ry="11" fill="url(#floor)"/>
+  <!-- speed lines -->
+  <path d="M62 286 H108 M52 316 H100 M72 346 H112" stroke="url(#gold)" stroke-width="7" stroke-linecap="round"/>
+  <!-- cargo box -->
+  <rect x="118" y="246" width="190" height="112" rx="14" fill="url(#steel)"/>
+  <rect x="118" y="246" width="190" height="14" rx="7" fill="url(#gold)"/>
+  <rect x="118" y="344" width="190" height="14" rx="7" fill="url(#gold)"/>
+  <!-- tiffin on the box -->
+  <g transform="translate(213 300)">
+    <path d="M-20 -12 C-20 -34 20 -34 20 -12" fill="none" stroke="#B5261E" stroke-width="5" stroke-linecap="round"/>
+    <rect x="-27" y="-14" width="54" height="13" rx="6" fill="#B5261E"/>
+    <rect x="-27" y="1" width="54" height="13" rx="6" fill="#B5261E"/>
+    <rect x="-27" y="16" width="54" height="13" rx="6" fill="#B5261E"/>
+  </g>
+  <!-- cab -->
+  <path d="M308 264 H352 C362 264 370 269 376 278 L396 312 C400 319 402 324 402 332 V352 C402 356 399 358 395 358 H308 Z" fill="url(#red)"/>
+  <path d="M322 276 H350 C356 276 360 279 363 284 L380 312 H322 Z" fill="url(#glass)"/>
+  <!-- wheels -->
+  <circle cx="176" cy="362" r="29" fill="#1E1A17"/>
+  <circle cx="176" cy="362" r="14" fill="url(#gold)"/>
+  <circle cx="176" cy="362" r="5" fill="#1E1A17"/>
+  <circle cx="348" cy="362" r="29" fill="#1E1A17"/>
+  <circle cx="348" cy="362" r="14" fill="url(#gold)"/>
+  <circle cx="348" cy="362" r="5" fill="#1E1A17"/>
+
+  <!-- small ornament -->
+  <path d="M196 440 H236 M276 440 H316" stroke="url(#gold)" stroke-width="2" stroke-linecap="round"/>
+  <path d="M256 433 l6 7 -6 7 -6 -7 z" fill="url(#gold)"/>
+</svg>
