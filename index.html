@@ -102,9 +102,6 @@
   .feature-head img{width:96px; height:96px; padding:6px; border-radius:50%; background:#fff; border:1px solid var(--line);}
   .feature-head > div{flex:1 1 320px;}
   .feature-head p{margin-top:8px;}
-  .browser{margin:36px 0 0; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:var(--bg);}
-  .browser figcaption{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:12px 16px; border-bottom:1px solid var(--line); font-size:14px; font-weight:600;}
-  .browser img{width:100%; height:auto;}
   .sub{margin-top:52px;}
   .who{display:grid; grid-template-columns:repeat(3,1fr); gap:28px; margin-top:20px;}
   .who > div{border-top:3px solid var(--accent); padding-top:14px;}
@@ -128,7 +125,6 @@
   .layer{position:relative; border:1px solid var(--line); border-radius:12px; background:var(--bg); padding:18px;}
   .layer:not(:last-child)::after{content:""; position:absolute; left:100%; top:50%; width:40px; height:2px; background:var(--accent);}
   .layer li{margin-top:10px; padding:10px 12px; border:1px solid var(--line); border-radius:8px; background:var(--surface); font-size:14px; line-height:1.45;}
-  .note{margin-top:16px; font-size:15px;}
 
   /* experience */
   .job{display:flex; gap:20px; padding-block:28px; border-top:1px solid var(--line);}
@@ -230,7 +226,7 @@
     <ul class="disciplines">
       <li>
         <svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>
-        <div><h2>Developer</h2><p>Web, desktop and mobile applications in C#/.NET, TypeScript, React, Blazor, WPF and Flutter.</p></div>
+        <div><h2>Developer</h2><p>Web, desktop and mobile applications in C#/.NET, TypeScript, React, Blazor and WPF.</p></div>
       </li>
       <li>
         <svg class="icon" aria-hidden="true"><use href="#i-architect"/></svg>
@@ -268,25 +264,15 @@
       <img src="assets/shree-vallabh-logo.png" alt="Shree Vallabh Tiffin and Catering Services Inc. logo" width="96" height="96">
       <div>
         <h2>Shree Vallabh Tiffin &amp; Catering Services Inc</h2>
-        <p>A complete ordering and delivery platform for a vegetarian tiffin and catering business in London, Ontario: the website, a customer app, a driver app, a kitchen admin panel and the backend behind them.</p>
+        <p>A complete ordering and delivery platform for a vegetarian tiffin and catering business in London, Ontario: the website, a customer app, a driver app and tools for the kitchen team. Live in production, with Android and Apple apps.</p>
       </div>
-      <a class="btn primary" href="https://shreevallabhtiffin.com" target="_blank" rel="noopener">Visit the website<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+      <a class="btn primary" href="https://shreevallabhtiffin.com" target="_blank" rel="noopener">Visit shreevallabhtiffin.com<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
     </div>
-
-    <figure class="browser">
-      <figcaption>
-        <span>Live website</span>
-        <a href="https://shreevallabhtiffin.com" target="_blank" rel="noopener">shreevallabhtiffin.com</a>
-      </figcaption>
-      <a href="https://shreevallabhtiffin.com" target="_blank" rel="noopener">
-        <img src="assets/shree-vallabh-site.webp" alt="Home page of the Shree Vallabh Tiffin website, with a Gujarati headline, account sign-up and an interactive tiffin preview" width="1280" height="800" loading="lazy">
-      </a>
-    </figure>
 
     <h3 class="sub">What it does</h3>
     <div class="who">
       <div><h4>Customers</h4><p>Create an account, request a membership or a single tiffin, reserve limited items, skip a delivery day and send a catering request.</p></div>
-      <div><h4>Drivers</h4><p>See the day's stops in route order, open directions in Google Maps and mark each tiffin delivered.</p></div>
+      <div><h4>Drivers</h4><p>See the day's stops in route order, open directions and mark each tiffin delivered.</p></div>
       <div><h4>Kitchen team</h4><p>Approve requests, plan driver routes, see what to cook, track payments and expenses, and export reports as CSV or PDF.</p></div>
     </div>
 
@@ -319,33 +305,30 @@
     <h3 class="sub">How the system fits together</h3>
     <div class="system">
       <div class="layer">
-        <h4>One Flutter codebase</h4>
+        <h4>Codebase</h4>
         <ul>
           <li>Website for customers</li>
-          <li>Kitchen admin panel on the web</li>
-          <li>Customer app for Android and iOS</li>
-          <li>Driver app for Android and iOS</li>
+          <li>Tools for the kitchen team</li>
+          <li>Customer app for Android and Apple iOS</li>
+          <li>Driver app for Android and Apple iOS</li>
         </ul>
       </div>
       <div class="layer">
-        <h4>Supabase backend</h4>
+        <h4>Backend</h4>
         <ul>
-          <li>Sign-in with Supabase Auth</li>
-          <li>PostgreSQL with row-level security</li>
-          <li>Business rules in database functions</li>
-          <li>Edge Functions written in TypeScript</li>
+          <li>Secure sign-in</li>
+          <li>Private database</li>
+          <li>Business rules checked on the server</li>
         </ul>
       </div>
       <div class="layer">
         <h4>Background delivery</h4>
         <ul>
-          <li>The database queues each message in an outbox</li>
-          <li>A scheduled job runs the delivery worker</li>
-          <li>E-mail is sent with Resend, and the worker can fall back to Brevo or SMTP</li>
+          <li>Automatic e-mail updates</li>
+          <li>Scheduled background tasks</li>
         </ul>
       </div>
     </div>
-    <p class="note">The website is hosted on Cloudflare. GitHub Actions runs the tests and builds the Android and iOS apps.</p>
   </div>
 </section>
 
@@ -480,19 +463,19 @@
     <div class="skills">
       <div>
         <h4>Languages</h4>
-        <ul><li>C#</li><li>Java</li><li>C++</li><li>Python</li><li>JavaScript</li><li>TypeScript</li><li>Dart</li><li>SQL</li><li>HTML and CSS</li></ul>
+        <ul><li>C#</li><li>Java</li><li>C++</li><li>Python</li><li>JavaScript</li><li>TypeScript</li><li>SQL</li><li>HTML and CSS</li></ul>
       </div>
       <div>
         <h4>Frameworks</h4>
-        <ul><li>.NET Core</li><li>Blazor</li><li>WPF</li><li>React</li><li>Node.js</li><li>Flutter</li><li>Unity</li></ul>
+        <ul><li>.NET Core</li><li>Blazor</li><li>WPF</li><li>React</li><li>Node.js</li><li>Unity</li></ul>
       </div>
       <div>
         <h4>Architecture and data</h4>
-        <ul><li>System design</li><li>REST APIs</li><li>PostgreSQL</li><li>Supabase</li><li>NoSQL</li><li>Row-level security</li><li>Background jobs</li></ul>
+        <ul><li>System design</li><li>REST APIs</li><li>NoSQL</li><li>Background jobs</li></ul>
       </div>
       <div>
         <h4>Delivery and tooling</h4>
-        <ul><li>Docker</li><li>CI/CD</li><li>GitHub Actions</li><li>Git</li><li>AWS</li><li>Cloudflare</li><li>Postman</li></ul>
+        <ul><li>Docker</li><li>CI/CD</li><li>Git</li><li>AWS</li><li>Postman</li></ul>
       </div>
       <div>
         <h4>Platforms and domains</h4>
