@@ -1,394 +1,539 @@
-<title>Rudra Patel</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rudra Patel | Software Developer, Architect and Engineer</title>
+<meta name="description" content="Rudra Patel is a software developer, architect and engineer building web, desktop, mobile and vehicle diagnostics software.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rudycodes2812.github.io/">
+<meta property="og:title" content="Rudra Patel | Software Developer, Architect and Engineer">
+<meta property="og:description" content="Web, desktop, mobile and vehicle diagnostics software.">
+<meta property="og:image" content="https://rudycodes2812.github.io/assets/icon-512.png">
+<meta name="theme-color" content="#0F2342">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
 <style>
-  /* layout: sticky instrument-panel nav, hero with bracketed photo, timeline + card grid below, dashboard-style readouts */
   :root{
-    --bg:#EDEFF2; --bg-panel:#FFFFFF; --bg-raised:#F6F7F9;
-    --fg:#14181F; --fg-muted:#525A66; --fg-faint:#848E9C;
-    --accent:#B85F15; --accent-2:#0E7C7B;
-    --border:#D7DBE1; --border-strong:#B9C0CA;
+    --bg:#F4F6FA; --surface:#FFFFFF; --ink:#14233B; --muted:#4A5A73; --line:#D8DFEA;
+    --accent:#1F55CC; --on-accent:#FFFFFF; --tile:#E5ECF9;
+    --navy:#0F2342; --on-navy:#FFFFFF; --on-navy-muted:#BAC9E3; --navy-line:rgba(255,255,255,.16);
     color-scheme:light;
   }
   @media (prefers-color-scheme:dark){
-    :root:not([data-theme="light"]){
-      --bg:#12151A; --bg-panel:#1B1F26; --bg-raised:#20252D;
-      --fg:#EDEFF2; --fg-muted:#9AA3AF; --fg-faint:#6B7481;
-      --accent:#F2A646; --accent-2:#5FD9C6;
-      --border:rgba(255,255,255,0.09); --border-strong:rgba(255,255,255,0.16);
+    :root{
+      --bg:#0E1726; --surface:#16223A; --ink:#E9EEF7; --muted:#A9B7CE; --line:#27385A;
+      --accent:#8AB0FF; --on-accent:#0B1730; --tile:#1F3054;
+      --navy:#09111F;
       color-scheme:dark;
     }
   }
-  :root[data-theme="dark"]{
-    --bg:#12151A; --bg-panel:#1B1F26; --bg-raised:#20252D;
-    --fg:#EDEFF2; --fg-muted:#9AA3AF; --fg-faint:#6B7481;
-    --accent:#F2A646; --accent-2:#5FD9C6;
-    --border:rgba(255,255,255,0.09); --border-strong:rgba(255,255,255,0.16);
-    color-scheme:dark;
-  }
 
   *{box-sizing:border-box;}
-  body{
-    background:var(--bg); color:var(--fg);
-    font-family:'Work Sans','Segoe UI',sans-serif;
-    padding-left:max(16px, env(safe-area-inset-left,0px));
-    padding-right:max(16px, env(safe-area-inset-right,0px));
-  }
-  body::before{
-    content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px);
-    z-index:10; background:var(--bg);
-  }
-  h1,h2,h3{font-family:'Big Shoulders Display','Arial Narrow',sans-serif; text-wrap:balance; margin:0; letter-spacing:.01em;}
-  .mono{font-family:'IBM Plex Mono','Consolas',monospace;}
+  html{scroll-padding-top:80px;}
+  @media (prefers-reduced-motion:no-preference){ html{scroll-behavior:smooth;} }
+  body{margin:0; background:var(--bg); color:var(--ink); font:400 16px/1.65 'Archivo','Segoe UI',Arial,sans-serif;}
+  h1,h2,h3,h4{margin:0; line-height:1.18; text-wrap:balance; font-stretch:112%;}
+  h2{font-size:clamp(26px,3.6vw,34px); font-weight:700;}
+  h3{font-size:20px; font-weight:700;}
+  h4{font-size:16px; font-weight:700;}
+  p{margin:0; color:var(--muted); max-width:66ch;}
+  ul{margin:0; padding:0; list-style:none;}
   a{color:var(--accent);}
-  a:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
-  p{line-height:1.6; color:var(--fg-muted); max-width:62ch;}
-  .wrap{max-width:980px; margin:0 inset; margin-inline:auto;}
-  section{padding-block:56px; border-bottom:1px solid var(--border);}
-  section:last-of-type{border-bottom:none;}
-  .eyebrow{
-    font-family:'IBM Plex Mono','Consolas',monospace; font-size:12px; letter-spacing:.14em;
-    text-transform:uppercase; color:var(--accent-2); display:flex; align-items:center; gap:8px; margin-bottom:14px;
-  }
-  .eyebrow::before{content:""; width:7px; height:7px; background:var(--accent-2); border-radius:1px; display:inline-block;}
+  img{max-width:100%; display:block;}
+  a:focus-visible,button:focus-visible{outline:3px solid var(--accent); outline-offset:2px;}
+  .wrap{width:min(1080px,100% - 32px); margin-inline:auto;}
+  .icon{width:22px; height:22px; flex:none; fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round;}
+  .tile{width:48px; height:48px; flex:none; display:grid; place-items:center; border-radius:10px; background:var(--tile); color:var(--accent);}
+  .tile .icon{width:26px; height:26px;}
+  .skip{position:absolute; left:-999px;}
+  .skip:focus{left:16px; top:12px; z-index:20; background:var(--surface); padding:8px 12px;}
 
-  /* nav */
-  nav{
-    position:sticky; top:env(safe-area-inset-top,0px); z-index:9;
-    background:var(--bg); border-bottom:1px solid var(--border);
-    padding-block:14px;
-  }
-  nav .wrap{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;}
-  .brand{font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:15px; letter-spacing:.04em;}
-  .brand span{color:var(--accent);}
-  .navlinks{display:flex; gap:22px; flex-wrap:wrap; list-style:none; margin:0; padding:0;}
-  .navlinks a{color:var(--fg-muted); text-decoration:none; font-size:14px; font-weight:500;}
-  .navlinks a:hover{color:var(--fg);}
-  .status{
-    display:flex; align-items:center; gap:7px; font-family:'IBM Plex Mono',monospace; font-size:11px;
-    color:var(--fg-muted); border:1px solid var(--border-strong); border-radius:3px; padding:5px 9px;
-  }
-  .dot{width:7px; height:7px; border-radius:50%; background:var(--accent-2); box-shadow:0 0 0 3px color-mix(in srgb, var(--accent-2) 25%, transparent);}
-  @media (prefers-reduced-motion:no-preference){ .dot{animation:pulse 2.2s ease-in-out infinite;} }
-  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.45;}}
+  /* header */
+  .top{position:sticky; top:0; z-index:10; background:var(--navy); color:var(--on-navy); border-bottom:1px solid var(--navy-line);}
+  .top .wrap{display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px 24px; padding-block:12px;}
+  .brand{display:flex; align-items:center; gap:10px; color:inherit; text-decoration:none; font-weight:700; font-stretch:112%;}
+  .brand img{width:36px; height:36px; border-radius:8px; border:1px solid var(--navy-line);}
+  .top nav ul{display:flex; flex-wrap:wrap; gap:4px 22px;}
+  .top nav a{color:var(--on-navy-muted); text-decoration:none; font-size:14px; font-weight:500;}
+  .top nav a:hover{color:var(--on-navy); text-decoration:underline; text-underline-offset:6px;}
+  .top a:focus-visible,.hero a:focus-visible{outline-color:#8AB0FF;}
 
   /* hero */
-  .hero{padding-block:64px 56px;}
-  .hero .wrap{display:flex; gap:48px; align-items:center; flex-wrap:wrap;}
-  .hero-text{flex:1 1 380px; min-width:0;}
-  .hero-text .role{color:var(--accent); font-family:'IBM Plex Mono',monospace; font-size:14px; letter-spacing:.08em; text-transform:uppercase; margin-bottom:10px;}
-  .hero-text h1{font-size:clamp(44px,8vw,78px); line-height:.95; text-transform:uppercase;}
-  .hero-text .tagline{margin-top:18px; font-size:17px;}
-  .hero-actions{display:flex; gap:12px; flex-wrap:wrap; margin-top:26px;}
-  .btn{
-    font-family:'IBM Plex Mono',monospace; font-size:13px; padding:11px 18px; border-radius:3px;
-    text-decoration:none; border:1px solid var(--border-strong); color:var(--fg); display:inline-flex; align-items:center; gap:8px;
-    background:var(--bg-panel); cursor:pointer;
-  }
-  .btn.primary{background:var(--accent); border-color:var(--accent); color:#1A1206;}
+  .hero{background:var(--navy); color:var(--on-navy); padding-block:72px 80px;}
+  .hero .wrap{display:grid; grid-template-columns:1.15fr .85fr; gap:56px; align-items:center;}
+  .hero h1{font-size:clamp(44px,7vw,76px); font-weight:800; font-stretch:118%; line-height:1;}
+  .hero .role{margin-top:18px; font-size:clamp(20px,2.6vw,26px); font-weight:600; color:var(--on-navy); max-width:none;}
+  .hero p{color:var(--on-navy-muted);}
+  .hero .lead{margin-top:16px; font-size:17px; max-width:52ch;}
+  .actions{display:flex; flex-wrap:wrap; gap:12px; margin-top:28px;}
+  .btn{display:inline-flex; align-items:center; gap:9px; padding:11px 18px; border-radius:8px; border:1px solid var(--line); background:var(--surface); color:var(--ink); font-family:inherit; font-size:15px; font-weight:600; line-height:1.3; text-decoration:none; cursor:pointer;}
+  .btn .icon{width:18px; height:18px;}
   .btn:hover{border-color:var(--accent);}
-  .photo-frame{position:relative; flex:0 0 auto; width:min(230px, 42vw);}
-  .photo-frame img{width:100%; aspect-ratio:3/4; object-fit:cover; display:block; border-radius:2px;}
-  .photo-frame::before, .photo-frame::after, .photo-frame i::before, .photo-frame i::after{
-    content:""; position:absolute; width:22px; height:22px; border:2px solid var(--accent);
-  }
-  .photo-frame::before{top:-8px; left:-8px; border-right:none; border-bottom:none;}
-  .photo-frame::after{bottom:-8px; right:-8px; border-left:none; border-top:none;}
+  .btn.primary{background:var(--accent); border-color:var(--accent); color:var(--on-accent);}
+  .hero .btn{background:transparent; border-color:rgba(255,255,255,.38); color:#fff;}
+  .hero .btn.primary{background:#fff; border-color:#fff; color:#0F2342;}
+  .hero .btn:hover{border-color:#8AB0FF;}
+  .disciplines{border:1px solid var(--navy-line); border-radius:14px; background:rgba(255,255,255,.04);}
+  .disciplines li{display:flex; gap:16px; padding:22px;}
+  .disciplines li + li{border-top:1px solid var(--navy-line);}
+  .disciplines .icon{width:28px; height:28px; color:#8AB0FF; margin-top:2px;}
+  .disciplines h2{font-size:18px;}
+  .disciplines p{font-size:14px; margin-top:4px;}
+
+  /* sections */
+  section{padding-block:72px; border-bottom:1px solid var(--line);}
+  main > section:last-child{border-bottom:0;}
+  .split{display:grid; grid-template-columns:240px 1fr; gap:40px;}
+  .intro{margin-top:12px;}
 
   /* about */
-  .about-grid{display:flex; gap:40px; flex-wrap:wrap;}
-  .about-grid p{flex:1 1 360px;}
-  .edu-card{
-    flex:0 1 280px; min-width:240px; background:var(--bg-panel); border:1px solid var(--border);
-    border-radius:4px; padding:18px 20px;
-  }
-  .edu-card .mono{font-size:12px; color:var(--fg-faint); text-transform:uppercase; letter-spacing:.08em;}
-  .edu-card h3{font-size:22px; margin-top:6px; text-transform:none;}
-  .edu-card .gpa{color:var(--accent-2); font-family:'IBM Plex Mono',monospace; font-size:14px; margin-top:8px;}
+  .about p{font-size:17px;}
+  .school{display:flex; gap:16px; margin-top:28px; padding-top:24px; border-top:1px solid var(--line);}
+  .school p{font-size:15px; margin-top:4px;}
+
+  /* featured project */
+  .feature{background:var(--surface);}
+  .feature-head{display:flex; align-items:center; gap:20px; flex-wrap:wrap;}
+  .feature-head img{width:96px; height:96px; padding:6px; border-radius:50%; background:#fff; border:1px solid var(--line);}
+  .feature-head > div{flex:1 1 320px;}
+  .feature-head p{margin-top:8px;}
+  .browser{margin:36px 0 0; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:var(--bg);}
+  .browser figcaption{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:12px 16px; border-bottom:1px solid var(--line); font-size:14px; font-weight:600;}
+  .browser img{width:100%; height:auto;}
+  .sub{margin-top:52px;}
+  .who{display:grid; grid-template-columns:repeat(3,1fr); gap:28px; margin-top:20px;}
+  .who > div{border-top:3px solid var(--accent); padding-top:14px;}
+  .who p{font-size:15px; margin-top:6px;}
+  .apps{display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:20px;}
+  .app{display:flex; gap:18px; padding:22px; border:1px solid var(--line); border-radius:12px; background:var(--bg);}
+  .app > img{width:64px; height:64px; flex:none; border-radius:16px; background:#fff; border:1px solid var(--line);}
+  .app > img.pad{padding:4px;}
+  .app p{font-size:14px; margin-top:4px;}
+  .stores{display:flex; flex-wrap:wrap; gap:10px; margin-top:14px;}
+  /* A store with no link yet is a <span>. To publish a link, change it to
+     <a class="store" href="STORE_URL"> and delete its <small> line. */
+  .store{display:flex; align-items:center; gap:9px; padding:8px 14px; border:1px solid var(--line); border-radius:8px; background:var(--surface); color:var(--ink); font-size:14px; font-weight:600; line-height:1.3; text-decoration:none;}
+  span.store{border-style:dashed;}
+  a.store:hover{border-color:var(--accent);}
+  .store .icon{width:18px; height:18px; color:var(--accent);}
+  .store small{display:block; color:var(--muted); font-size:12px; font-weight:400;}
+
+  /* system diagram */
+  .system{display:grid; grid-template-columns:1fr 1fr 1fr; gap:40px; margin-top:20px;}
+  .layer{position:relative; border:1px solid var(--line); border-radius:12px; background:var(--bg); padding:18px;}
+  .layer:not(:last-child)::after{content:""; position:absolute; left:100%; top:50%; width:40px; height:2px; background:var(--accent);}
+  .layer li{margin-top:10px; padding:10px 12px; border:1px solid var(--line); border-radius:8px; background:var(--surface); font-size:14px; line-height:1.45;}
+  .note{margin-top:16px; font-size:15px;}
 
   /* experience */
-  .timeline{display:flex; flex-direction:column; gap:0;}
-  .job{display:grid; grid-template-columns:150px 1fr; gap:24px; padding-block:26px; border-top:1px solid var(--border);}
-  .job:first-child{border-top:none;}
-  .job .when{font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--fg-faint); padding-top:3px;}
-  .job h3{font-size:22px; text-transform:none;}
-  .job .co{color:var(--accent); font-size:14px; font-weight:600; margin-top:2px;}
-  .job ul{margin:12px 0 0; padding-left:18px; color:var(--fg-muted);}
-  .job li{margin-bottom:6px; line-height:1.55;}
-  @media (max-width:640px){ .job{grid-template-columns:1fr; gap:6px;} }
+  .job{display:flex; gap:20px; padding-block:28px; border-top:1px solid var(--line);}
+  .job:first-child{border-top:0; padding-top:0;}
+  .job > div{min-width:0;}
+  .job .where{margin-top:4px; color:var(--ink); font-weight:600; font-size:15px;}
+  .job .when{font-size:14px;}
+  .job ul{margin-top:12px; padding-left:18px; list-style:disc; color:var(--muted); max-width:68ch;}
+  .job li{margin-bottom:6px;}
 
   /* projects */
-  .pgrid{display:grid; grid-template-columns:repeat(auto-fill, minmax(270px,1fr)); gap:18px;}
-  .card{
-    background:var(--bg-panel); border:1px solid var(--border); border-radius:4px; padding:20px;
-    display:flex; flex-direction:column; min-width:0;
-  }
-  .card .tag{
-    align-self:flex-start; font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.08em; text-transform:uppercase;
-    color:var(--accent-2); border:1px solid var(--border-strong); border-radius:2px; padding:3px 7px; margin-bottom:12px;
-  }
-  .card h3{font-size:19px; text-transform:none; margin-bottom:4px;}
-  .card .yr{font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--fg-faint);}
-  .card p{font-size:14px; margin-top:10px; flex:1;}
-  .card .stack{font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--fg-faint); margin-top:12px;}
-  .card a.link{font-size:13px; margin-top:14px; display:inline-block; font-weight:600;}
-
-  /* currently running */
-  .now-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px;}
-  .now-card{background:var(--bg-raised); border-left:3px solid var(--accent); border-radius:2px; padding:18px 20px;}
-  .now-card h3{font-size:16px; text-transform:none; font-family:'Work Sans',sans-serif; font-weight:600;}
-  .now-card p{font-size:14px; margin-top:8px;}
+  .projects{display:grid; grid-template-columns:1fr 1fr; column-gap:48px; margin-top:28px;}
+  .projects li{display:flex; gap:18px; padding-block:26px; border-top:1px solid var(--line);}
+  .projects li > div{min-width:0;}
+  .meta{font-size:13px; margin-top:4px;}
+  .projects .desc{font-size:15px; margin-top:8px;}
+  .projects .stack{font-size:13px; margin-top:8px; color:var(--ink); font-weight:600;}
+  .projects a{display:inline-flex; align-items:center; gap:6px; margin-top:10px; font-size:14px; font-weight:600;}
+  .projects a .icon{width:15px; height:15px;}
 
   /* skills */
-  .skill-groups{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:28px;}
-  .skill-groups h3{font-size:13px; font-family:'IBM Plex Mono',monospace; text-transform:uppercase; letter-spacing:.08em; color:var(--fg-faint); font-weight:500; margin-bottom:12px;}
-  .chips{display:flex; flex-wrap:wrap; gap:7px;}
-  .chip{
-    font-size:13px; padding:5px 10px; border:1px solid var(--border-strong); border-radius:2px; color:var(--fg);
-    background:var(--bg-panel);
+  .skills > div{display:grid; grid-template-columns:200px 1fr; gap:8px 24px; padding-block:18px; border-top:1px solid var(--line);}
+  .skills > div:first-child{border-top:0; padding-top:0;}
+  .skills ul{display:flex; flex-wrap:wrap; gap:8px;}
+  .skills li{padding:4px 11px; border:1px solid var(--line); border-radius:6px; background:var(--surface); font-size:14px;}
+
+  footer{background:var(--navy); color:var(--on-navy-muted); padding-block:26px; font-size:14px;}
+
+  @media (max-width:860px){
+    .hero{padding-block:48px 56px;}
+    .hero .wrap,.split,.who,.apps,.projects,.system{grid-template-columns:1fr;}
+    .hero .wrap{gap:36px;}
+    .split{gap:24px;}
+    .system{gap:32px;}
+    .layer:not(:last-child)::after{left:50%; top:100%; width:2px; height:32px;}
+    section{padding-block:52px;}
   }
-
-  /* contact */
-  .contact-row{display:flex; gap:14px; flex-wrap:wrap; align-items:center; margin-top:20px;}
-  footer{padding-block:28px 48px;}
-  footer p{font-size:13px; color:var(--fg-faint);}
-
-  [hidden]{display:none!important;}
+  @media (max-width:560px){
+    .top{position:static;}
+    .skills > div{grid-template-columns:1fr;}
+    .app{flex-direction:column;}
+    .job{flex-direction:column; gap:12px;}
+  }
 </style>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+</head>
+<body>
 
-<nav>
-  <div class="wrap">
-    <div class="brand">RUDRA<span>.</span>PATEL</div>
-    <ul class="navlinks">
-      <li><a href="#about">About</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-    <div class="status"><span class="dot"></span>Open to DevRel &amp; SWE roles</div>
-  </div>
-</nav>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+  <symbol id="i-architect" viewBox="0 0 24 24"><path d="M9 3h6v5H9zM3 16h6v5H3zM15 16h6v5h-6zM12 8v4M6 16v-4h12v4"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a4.5 4.5 0 0 0-5.9 5.6L3.5 17.2a2.3 2.3 0 0 0 3.3 3.3l5.3-5.3a4.5 4.5 0 0 0 5.6-5.9l-3 3-2.9-.5-.5-2.9z"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 6h11v10H2zM13 10h5l4 4v2h-9"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></symbol>
+  <symbol id="i-plant" viewBox="0 0 24 24"><path d="M3 20V10l6 4v-4l6 4V4h5v16zM7 17h2M12 17h2"/></symbol>
+  <symbol id="i-lift" viewBox="0 0 24 24"><path d="M5 3h14v3H5zM6 6l12 9M18 6L6 15M4 15h16v3H4z"/><circle cx="7" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></symbol>
+  <symbol id="i-tutor" viewBox="0 0 24 24"><path d="M4 4h16v12h-9l-5 4v-4H4zM8 8.5h8M8 12h5"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3.5 2.700 8.500 2.700 12 0v-5M22 9v6"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M3 18a9 9 0 0 1 18 0zM12 18l4.500-5M12 9v2M5.500 13.500l1.500 1"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.500-3.400 7.800-8 9-4.600-1.200-8-4.500-8-9V6zM12 8v5M12 16.500v.1"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM7 9l3 3-3 3M13 15h4"/></symbol>
+  <symbol id="i-cutout" viewBox="0 0 24 24"><path d="M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5M7.500 17c.7-2.800 2.400-4 4.500-4s3.800 1.200 4.500 4"/><circle cx="12" cy="9" r="2.500"/></symbol>
+  <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6zM9 11V7a3 3 0 0 1 6 0v4"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M7 3h10a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM10.500 18h3"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 7l9 6 9-6"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></symbol>
+</svg>
 
-<header class="hero">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
   <div class="wrap">
-    <div class="hero-text">
-      <div class="role">Software Engineer I · Mercedes-Benz / Daimler Truck</div>
-      <h1>Rudra<br>Patel</h1>
-      <p class="tagline">I build for whatever platform the problem needs — web, desktop, or embedded. Right now that's AI-assisted diagnostics tooling for vehicle engineering teams.</p>
-      <div class="hero-actions">
-        <a class="btn primary" href="https://github.com/rudycodes2812" target="_blank" rel="noopener">View GitHub ↗</a>
-        <button class="btn" id="copyEmailBtn" type="button">Copy Email</button>
-      </div>
-    </div>
-    <div class="photo-frame"><i></i>
-      <img src="assets/photo.jpg" alt="Portrait of Rudra Patel">
-    </div>
+    <a class="brand" href="#"><img src="assets/logo.svg" alt="" width="36" height="36">Rudra Patel</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#shree-vallabh">Shree Vallabh</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
   </div>
 </header>
 
-<section id="about">
+<div class="hero">
   <div class="wrap">
-    <div class="eyebrow">about</div>
-    <div class="about-grid">
-      <p>I'm a software engineer who works across the stack and across platforms — full-stack web services, Windows desktop apps, and embedded/ECU diagnostics. At Mercedes-Benz / Daimler Truck I build internal diagnostic and logging tools and use AI to cut down manual troubleshooting time. Before that, I built plant-monitoring and safety software at Linamar that saved real time and money on the shop floor. I like explaining complex systems in plain language, whether that's a code review, documentation, or mentoring another developer — which is also why I'm looking to move into developer relations.</p>
-      <div class="edu-card">
-        <div class="mono">Education</div>
-        <h3>Fanshawe College</h3>
-        <p style="margin-top:8px; font-size:14px;">Advanced Diploma, Computer Programming<br>Graduated Dec 2025</p>
-        <div class="gpa">GPA 3.977 · Dean's List 2022–2025</div>
+    <div>
+      <h1>Rudra Patel</h1>
+      <p class="role">Software developer, architect and engineer</p>
+      <p class="lead">Software Engineer I at Mercedes-Benz / Daimler Truck. I design and build web, desktop, mobile and vehicle diagnostics software, from the database to the screen.</p>
+      <div class="actions">
+        <a class="btn primary" href="#shree-vallabh">See featured project</a>
+        <a class="btn" href="https://github.com/rudycodes2812" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>GitHub</a>
+        <a class="btn" href="#contact"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>Contact me</a>
+      </div>
+    </div>
+    <ul class="disciplines">
+      <li>
+        <svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>
+        <div><h2>Developer</h2><p>Web, desktop and mobile applications in C#/.NET, TypeScript, React, Blazor, WPF and Flutter.</p></div>
+      </li>
+      <li>
+        <svg class="icon" aria-hidden="true"><use href="#i-architect"/></svg>
+        <div><h2>Architect</h2><p>Data models, access rules, background jobs and hosting, designed so the parts work as one system.</p></div>
+      </li>
+      <li>
+        <svg class="icon" aria-hidden="true"><use href="#i-wrench"/></svg>
+        <div><h2>Engineer</h2><p>Containers, CI/CD pipelines, testing and embedded ECU diagnostics, to ship software and keep it running.</p></div>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<main id="main">
+
+<section id="about">
+  <div class="wrap split">
+    <h2>About</h2>
+    <div class="about">
+      <p>I work across the stack and across platforms: full-stack web services, Windows desktop apps, mobile apps and embedded ECU diagnostics. At Mercedes-Benz / Daimler Truck I build internal diagnostic and logging tools and use AI to cut down manual troubleshooting time. Before that, I built plant-monitoring and safety software at Linamar that saved real time and money on the shop floor. I like explaining complex systems in plain language, whether that is a code review, documentation or mentoring another developer.</p>
+      <div class="school">
+        <span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-cap"/></svg></span>
+        <div>
+          <h3>Fanshawe College</h3>
+          <p>Advanced Diploma, Computer Programming. Graduated December 2025.<br>GPA 3.977, Dean's List 2022 to 2025.</p>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<section id="experience">
+<section id="shree-vallabh" class="feature">
   <div class="wrap">
-    <div class="eyebrow">experience_log</div>
-    <div class="timeline">
-      <div class="job">
-        <div class="when">Jan 2026 —<br>Present</div>
+    <div class="feature-head">
+      <img src="assets/shree-vallabh-logo.png" alt="Shree Vallabh Tiffin and Catering Services Inc. logo" width="96" height="96">
+      <div>
+        <h2>Shree Vallabh Tiffin &amp; Catering Services Inc</h2>
+        <p>A complete ordering and delivery platform for a vegetarian tiffin and catering business in London, Ontario: the website, a customer app, a driver app, a kitchen admin panel and the backend behind them.</p>
+      </div>
+      <a class="btn primary" href="https://shreevallabhtiffin.com" target="_blank" rel="noopener">Visit the website<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+    </div>
+
+    <figure class="browser">
+      <figcaption>
+        <span>Live website</span>
+        <a href="https://shreevallabhtiffin.com" target="_blank" rel="noopener">shreevallabhtiffin.com</a>
+      </figcaption>
+      <a href="https://shreevallabhtiffin.com" target="_blank" rel="noopener">
+        <img src="assets/shree-vallabh-site.webp" alt="Home page of the Shree Vallabh Tiffin website, with a Gujarati headline, account sign-up and an interactive tiffin preview" width="1280" height="800" loading="lazy">
+      </a>
+    </figure>
+
+    <h3 class="sub">What it does</h3>
+    <div class="who">
+      <div><h4>Customers</h4><p>Create an account, request a membership or a single tiffin, reserve limited items, skip a delivery day and send a catering request.</p></div>
+      <div><h4>Drivers</h4><p>See the day's stops in route order, open directions in Google Maps and mark each tiffin delivered.</p></div>
+      <div><h4>Kitchen team</h4><p>Approve requests, plan driver routes, see what to cook, track payments and expenses, and export reports as CSV or PDF.</p></div>
+    </div>
+
+    <h3 class="sub">Mobile apps</h3>
+    <div class="apps">
+      <div class="app">
+        <img class="pad" src="assets/shree-vallabh-logo.png" alt="" width="64" height="64">
+        <div>
+          <h4>Customer app</h4>
+          <p>Memberships, single orders and skip days on your phone.</p>
+          <ul class="stores">
+            <li><span class="store"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span>Android<small>Link coming soon</small></span></span></li>
+            <li><span class="store"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span>Apple iOS<small>Link coming soon</small></span></span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="app">
+        <img src="assets/shree-vallabh-driver.svg" alt="" width="64" height="64">
+        <div>
+          <h4>Driver app</h4>
+          <p>The delivery route, directions and one-tap delivery updates.</p>
+          <ul class="stores">
+            <li><span class="store"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span>Android<small>Link coming soon</small></span></span></li>
+            <li><span class="store"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span>Apple iOS<small>Link coming soon</small></span></span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sub">How the system fits together</h3>
+    <div class="system">
+      <div class="layer">
+        <h4>One Flutter codebase</h4>
+        <ul>
+          <li>Website for customers</li>
+          <li>Kitchen admin panel on the web</li>
+          <li>Customer app for Android and iOS</li>
+          <li>Driver app for Android and iOS</li>
+        </ul>
+      </div>
+      <div class="layer">
+        <h4>Supabase backend</h4>
+        <ul>
+          <li>Sign-in with Supabase Auth</li>
+          <li>PostgreSQL with row-level security</li>
+          <li>Business rules in database functions</li>
+          <li>Edge Functions written in TypeScript</li>
+        </ul>
+      </div>
+      <div class="layer">
+        <h4>Background delivery</h4>
+        <ul>
+          <li>The database queues each message in an outbox</li>
+          <li>A scheduled job runs the delivery worker</li>
+          <li>E-mail goes through Resend, with Brevo and SMTP as fallbacks</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note">The website is hosted on Cloudflare. GitHub Actions runs the tests and builds the Android and iOS apps.</p>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap split">
+    <h2>Experience</h2>
+    <div>
+      <article class="job">
+        <span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-truck"/></svg></span>
         <div>
           <h3>Software Engineer I</h3>
-          <div class="co">Mercedes-Benz / Daimler Truck</div>
+          <p class="where">Mercedes-Benz / Daimler Truck</p>
+          <p class="when">January 2026 to present</p>
           <ul>
             <li>Build and maintain full-stack web services (C#/.NET, JavaScript/TypeScript) for internal vehicle diagnostics and logging tools.</li>
             <li>Apply AI/ML to automate analysis of ECU diagnostic and logging data (NexiqLogging), cutting manual troubleshooting time.</li>
             <li>Containerize services with Docker and manage CI/CD pipelines for testing and deployment.</li>
-            <li>Document internal tools and APIs; collaborate with engineering teams through Git-based workflows.</li>
+            <li>Document internal tools and APIs, and collaborate with engineering teams through Git-based workflows.</li>
           </ul>
         </div>
-      </div>
-      <div class="job">
-        <div class="when">May 2025 —<br>Aug 2025</div>
+      </article>
+      <article class="job">
+        <span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-plant"/></svg></span>
         <div>
           <h3>Software Developer Co-op</h3>
-          <div class="co">PowerCor Linamar, Guelph, ON</div>
+          <p class="where">PowerCor Linamar, Guelph, ON</p>
+          <p class="when">May 2025 to August 2025</p>
           <ul>
             <li>Developed a Blazor app using the MVVM pattern for plant-operations data visualization.</li>
             <li>Automated daily reporting with a custom console application.</li>
             <li>Built Windows Forms apps to capture real-time sensor data and generate reports across multiple plants.</li>
           </ul>
         </div>
-      </div>
-      <div class="job">
-        <div class="when">Jan–Apr 2024<br>&amp; Sep–Dec 2024</div>
+      </article>
+      <article class="job">
+        <span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-lift"/></svg></span>
         <div>
           <h3>Software Developer Co-op</h3>
-          <div class="co">Skyjack Linamar, Guelph, ON</div>
+          <p class="where">Skyjack Linamar, Guelph, ON</p>
+          <p class="when">January to April 2024 and September to December 2024</p>
           <ul>
             <li>Designed WPF applications in C# and .NET Core to support business operations.</li>
             <li>Built a fingerprint-based authentication system with encrypted SQL storage.</li>
             <li>Collaborated with cross-functional teams to deliver user-friendly solutions.</li>
           </ul>
         </div>
-      </div>
-      <div class="job">
-        <div class="when">Jan 2023 —<br>Dec 2023</div>
+      </article>
+      <article class="job">
+        <span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-tutor"/></svg></span>
         <div>
           <h3>Peer Tutor</h3>
-          <div class="co">Fanshawe College, London, ON</div>
+          <p class="where">Fanshawe College, London, ON</p>
+          <p class="when">January 2023 to December 2023</p>
           <ul>
-            <li>Mentored peers one-on-one and in groups on Java, C++, and Python fundamentals.</li>
+            <li>Mentored peers one-on-one and in groups on Java, C++ and Python fundamentals.</li>
           </ul>
         </div>
-      </div>
+      </article>
     </div>
   </div>
 </section>
 
 <section id="projects">
   <div class="wrap">
-    <div class="eyebrow">project_manifest</div>
-    <div class="pgrid">
-      <div class="card">
-        <span class="tag">Work · Linamar</span>
-        <span class="yr">2025</span>
-        <h3>LMOS</h3>
-        <p>Linamar Manufacturing Operating System. Blazor/C# modules for live production monitoring, automated reporting, and real-time sensor integration across multiple plants — contributed to $33,000 in annual savings.</p>
-        <div class="stack">C# · Blazor · MVVM · Windows Forms</div>
-      </div>
-      <div class="card">
-        <span class="tag">Work · Linamar</span>
-        <span class="yr">2024</span>
-        <h3>Incident Reporting System</h3>
-        <p>Workplace safety reporting system with automated PDF generation, real-time email notifications, and bilingual (EN/FR) support.</p>
-        <div class="stack">C# · .NET Core · WPF · SQL</div>
-      </div>
-      <div class="card">
-        <span class="tag">Open Source</span>
-        <span class="yr">2026</span>
-        <h3>ClaudeSessionManager</h3>
-        <p>View, search, and bulk-delete archived Claude Code CLI session history on Windows. Free, open source, no telemetry.</p>
-        <div class="stack">C#</div>
-        <a class="link" href="https://github.com/rudycodes2812/ClaudeSessionManager" target="_blank" rel="noopener">github.com ↗</a>
-      </div>
-      <div class="card">
-        <span class="tag">Open Source</span>
-        <span class="yr">2025</span>
-        <h3>Background Remover</h3>
-        <p>Local desktop app that removes image backgrounds fully offline — no internet connection required.</p>
-        <div class="stack">Python</div>
-        <a class="link" href="https://github.com/rudycodes2812/Remove-Background-Local-App-Using-Python" target="_blank" rel="noopener">github.com ↗</a>
-      </div>
-      <div class="card">
-        <span class="tag">Open Source</span>
-        <span class="yr">2024</span>
-        <h3>3D Portfolio</h3>
-        <p>An earlier personal portfolio site built with Three.js for 3D visuals, on Vite and React.</p>
-        <div class="stack">JavaScript · Three.js · React · Vite</div>
-        <a class="link" href="https://github.com/rudycodes2812/3Dportfolio" target="_blank" rel="noopener">github.com ↗</a>
-      </div>
-      <div class="card">
-        <span class="tag">Venture</span>
-        <span class="yr">Ongoing</span>
-        <h3>Craftymation</h3>
-        <p>Co-built the brand, website, and social presence for an online product business — branding, site design in Canva, and running Instagram/Facebook/Telegram to sell products.</p>
-        <div class="stack">Canva · Branding · Social Media</div>
-        <a class="link" href="https://www.instagram.com/craftymation.usa" target="_blank" rel="noopener">instagram ↗</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="now">
-  <div class="wrap">
-    <div class="eyebrow">currently_running</div>
-    <div class="now-grid">
-      <div class="now-card">
-        <h3>AI-assisted diagnostics tooling</h3>
-        <p>Building out NexiqLogging and other internal tools at Mercedes-Benz / Daimler Truck that use AI/ML to speed up ECU diagnostic analysis.</p>
-      </div>
-      <div class="now-card">
-        <h3>Craftymation</h3>
-        <p>Growing the brand's online store and social channels — new product drops and content on Instagram, Facebook, and Telegram.</p>
-      </div>
-    </div>
+    <h2>More projects</h2>
+    <ul class="projects">
+      <li>
+        <span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-gauge"/></svg></span>
+        <div>
+          <h3>LMOS</h3>
+          <p class="meta">Work at Linamar, 2025</p>
+          <p class="desc">Linamar Manufacturing Operating System. Blazor/C# modules for live production monitoring, automated reporting and real-time sensor integration across multiple plants. Contributed to $33,000 in annual savings.</p>
+          <p class="stack">C#, Blazor, MVVM, Windows Forms</p>
+        </div>
+      </li>
+      <li>
+        <span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>
+        <div>
+          <h3>Incident Reporting System</h3>
+          <p class="meta">Work at Linamar, 2024</p>
+          <p class="desc">Workplace safety reporting with automated PDF generation, real-time e-mail notifications and English and French support.</p>
+          <p class="stack">C#, .NET Core, WPF, SQL</p>
+        </div>
+      </li>
+      <li>
+        <span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg></span>
+        <div>
+          <h3>ClaudeSessionManager</h3>
+          <p class="meta">Open source, 2026</p>
+          <p class="desc">View, search and bulk-delete archived Claude Code CLI session history on Windows. Free, with no telemetry.</p>
+          <p class="stack">C#</p>
+          <a href="https://github.com/rudycodes2812/ClaudeSessionManager" target="_blank" rel="noopener">View code<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+        </div>
+      </li>
+      <li>
+        <span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-cutout"/></svg></span>
+        <div>
+          <h3>Background Remover</h3>
+          <p class="meta">Open source, 2025</p>
+          <p class="desc">A desktop app that removes image backgrounds fully offline, with no internet connection required.</p>
+          <p class="stack">Python</p>
+          <a href="https://github.com/rudycodes2812/Remove-Background-Local-App-Using-Python" target="_blank" rel="noopener">View code<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+        </div>
+      </li>
+      <li>
+        <span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-cube"/></svg></span>
+        <div>
+          <h3>3D Portfolio</h3>
+          <p class="meta">Open source, 2024</p>
+          <p class="desc">An earlier personal portfolio with 3D visuals built in Three.js, on React and Vite.</p>
+          <p class="stack">JavaScript, Three.js, React, Vite</p>
+          <a href="https://github.com/rudycodes2812/3Dportfolio" target="_blank" rel="noopener">View code<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+        </div>
+      </li>
+      <li>
+        <span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg></span>
+        <div>
+          <h3>Craftymation</h3>
+          <p class="meta">Venture, ongoing</p>
+          <p class="desc">Co-built the brand, website and social presence for an online product business: branding, site design in Canva, and selling through Instagram, Facebook and Telegram.</p>
+          <p class="stack">Canva, branding, social media</p>
+          <a href="https://www.instagram.com/craftymation.usa" target="_blank" rel="noopener">View Instagram<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+        </div>
+      </li>
+    </ul>
   </div>
 </section>
 
 <section id="skills">
-  <div class="wrap">
-    <div class="eyebrow">skills_readout</div>
-    <div class="skill-groups">
+  <div class="wrap split">
+    <h2>Skills</h2>
+    <div class="skills">
       <div>
-        <h3>Languages &amp; Frameworks</h3>
-        <div class="chips">
-          <span class="chip">Java</span><span class="chip">C++</span><span class="chip">C#</span><span class="chip">Python</span>
-          <span class="chip">JavaScript/TypeScript</span><span class="chip">React</span><span class="chip">Node.js</span>
-          <span class="chip">SQL</span><span class="chip">HTML/CSS</span><span class="chip">.NET Core</span>
-          <span class="chip">WPF</span><span class="chip">Blazor</span>
-        </div>
+        <h4>Languages</h4>
+        <ul><li>C#</li><li>Java</li><li>C++</li><li>Python</li><li>JavaScript</li><li>TypeScript</li><li>Dart</li><li>SQL</li><li>HTML and CSS</li></ul>
       </div>
       <div>
-        <h3>AI/ML &amp; Dev Tooling</h3>
-        <div class="chips">
-          <span class="chip">AI/ML Integration</span><span class="chip">REST APIs</span><span class="chip">Docker</span>
-          <span class="chip">CI/CD</span><span class="chip">Git/GitHub</span><span class="chip">Postman</span>
-        </div>
+        <h4>Frameworks</h4>
+        <ul><li>.NET Core</li><li>Blazor</li><li>WPF</li><li>React</li><li>Node.js</li><li>Flutter</li><li>Unity</li></ul>
       </div>
       <div>
-        <h3>Other</h3>
-        <div class="chips">
-          <span class="chip">AWS</span><span class="chip">Embedded/ECU Diagnostics</span><span class="chip">NoSQL</span>
-          <span class="chip">Ubuntu Linux</span><span class="chip">Windows</span><span class="chip">Unity</span>
-        </div>
+        <h4>Architecture and data</h4>
+        <ul><li>System design</li><li>REST APIs</li><li>PostgreSQL</li><li>Supabase</li><li>NoSQL</li><li>Row-level security</li><li>Background jobs</li></ul>
+      </div>
+      <div>
+        <h4>Delivery and tooling</h4>
+        <ul><li>Docker</li><li>CI/CD</li><li>GitHub Actions</li><li>Git</li><li>AWS</li><li>Cloudflare</li><li>Postman</li></ul>
+      </div>
+      <div>
+        <h4>Platforms and domains</h4>
+        <ul><li>Windows</li><li>Ubuntu Linux</li><li>Android and iOS</li><li>Embedded ECU diagnostics</li><li>AI/ML integration</li></ul>
       </div>
     </div>
   </div>
 </section>
 
-<section id="contact" style="border-bottom:none;">
-  <div class="wrap">
-    <div class="eyebrow">contact</div>
-    <h2 style="font-size:clamp(28px,5vw,44px); text-transform:uppercase;">Let's build something.</h2>
-    <div class="contact-row">
-      <a class="btn primary" href="https://github.com/rudycodes2812" target="_blank" rel="noopener">GitHub ↗</a>
-      <button class="btn" id="copyEmailBtn2" type="button">rudrapatel2812.ca@gmail.com</button>
+<section id="contact">
+  <div class="wrap split">
+    <h2>Contact</h2>
+    <div>
+      <p>For software development, architecture and engineering work, send me an e-mail.</p>
+      <div class="actions">
+        <a class="btn primary" href="mailto:rudrapatel2812.ca@gmail.com"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>rudrapatel2812.ca@gmail.com</a>
+        <button class="btn" id="copy-email" type="button"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span aria-live="polite">Copy address</span></button>
+        <a class="btn" href="https://github.com/rudycodes2812" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>GitHub</a>
+      </div>
     </div>
   </div>
 </section>
+
+</main>
 
 <footer>
-  <div class="wrap">
-    <p>© 2026 Rudra Patel. Built for a portfolio review — hosted live as a shareable page.</p>
-  </div>
+  <div class="wrap">&copy; 2026 Rudra Patel</div>
 </footer>
 
 <script>
-  function copyEmail(btn){
-    var email = 'rudrapatel2812.ca@gmail.com';
-    var original = btn.textContent;
-    function flash(ok){
-      btn.textContent = ok ? 'Copied!' : email;
-      setTimeout(function(){ btn.textContent = original; }, 1500);
+  document.getElementById('copy-email').addEventListener('click', function () {
+    var label = this.querySelector('span');
+    function show(text) {
+      label.textContent = text;
+      setTimeout(function () { label.textContent = 'Copy address'; }, 1800);
     }
-    try{
-      navigator.clipboard.writeText(email).then(function(){ flash(true); }).catch(function(){ flash(false); });
-    }catch(e){ flash(false); }
-  }
-  ['copyEmailBtn','copyEmailBtn2'].forEach(function(id){
-    var el = document.getElementById(id);
-    if(el){ el.addEventListener('click', function(){ copyEmail(el); }); }
+    if (!navigator.clipboard) { show('Copy not available'); return; }
+    navigator.clipboard.writeText('rudrapatel2812.ca@gmail.com')
+      .then(function () { show('Address copied'); })
+      .catch(function () { show('Copy not available'); });
   });
 </script>
+</body>
+</html>
