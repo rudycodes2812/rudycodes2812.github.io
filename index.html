@@ -341,7 +341,7 @@
         <ul>
           <li>The database queues each message in an outbox</li>
           <li>A scheduled job runs the delivery worker</li>
-          <li>E-mail goes through Resend, with Brevo and SMTP as fallbacks</li>
+          <li>E-mail is sent with Resend, and the worker can fall back to Brevo or SMTP</li>
         </ul>
       </div>
     </div>
